@@ -20,7 +20,8 @@ describe('App portfolio', () => {
     expect(screen.getByRole('heading', { name: /Minha Trajetória/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Formação Acadêmica/i })).toBeInTheDocument();
 
-    expect(screen.getByRole('link', { name: /Meu GitHub/i })).toHaveAttribute('href', 'https://github.com/marcosadiazfarias-hub');
+    expect(screen.getByRole('link', { name: 'Meu GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/marcosadiazfarias-hub');
+    expect(screen.getByRole('link', { name: /Acessar meu GitHub/i })).toHaveAttribute('href', 'https://github.com/marcosadiazfarias-hub');
     expect(screen.getByRole('link', { name: /Meu Currículo/i })).toHaveAttribute(
       'href',
       'https://drive.google.com/file/d/1lvsVdEru8_o8HtmzMhnvfw5-8ZVH3Lbz/view?usp=sharing'

@@ -144,15 +144,27 @@ const Header = () => {
             <a href="#contato" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Contato</a>
           </nav>
 
-          <button 
-            aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
-            aria-expanded={isOpen}
-            aria-controls="mobile-navigation"
-            className="md:hidden text-slate-600 dark:text-stone-300 hover:text-slate-900 dark:hover:text-white transition-colors"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X /> : <Menu />}
-          </button>
+          <div className="flex items-center gap-3">
+            <a
+              href="https://github.com/marcosadiazfarias-hub"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Acessar meu GitHub"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-stone-700 px-3 py-2 text-slate-700 dark:text-stone-200 hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
+            >
+              <GithubIcon size={20} />
+              <span className="hidden sm:inline text-sm font-semibold">GitHub</span>
+            </a>
+            <button
+              aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
+              className="md:hidden text-slate-600 dark:text-stone-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              {isOpen ? <X /> : <Menu />}
+            </button>
+          </div>
         </div>
       </div>
 
