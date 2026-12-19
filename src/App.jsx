@@ -34,19 +34,19 @@ const LinkedinIcon = ({ size = 24, className = "" }) => (
 
 const SKILLS = [
   { category: "Backend & Core", icon: <Terminal className="w-6 h-6 text-orange-500" />, items: ["Java 11+", "Java 21 / 25", "Spring Boot", "Spring MVC", "Quarkus", "JPA / Hibernate"] },
-  { category: "Frontend & Web", icon: <Layout className="w-6 h-6 text-cyan-400" />, items: ["React 19", "Tailwind CSS 4", "Vite", "JavaScript (ES6+) / TypeScript", "Vitest & Testing Library"] },
-  { category: "Arquitetura", icon: <Code2 className="w-6 h-6 text-sky-400" />, items: ["Microsserviços", "Arquitetura Hexagonal", "DDD", "SOLID", "Clean Code", "TDD"] },
+  { category: "Frontend & Web", icon: <Layout className="w-6 h-6 text-cyan-400" />, items: ["Angular", "React 19", "Tailwind CSS 4", "Vite", "JavaScript (ES6+) / TypeScript", "Vitest & Testing Library"] },
+  { category: "Arquitetura & Qualidade", icon: <Code2 className="w-6 h-6 text-sky-400" />, items: ["Microsserviços", "Arquitetura Hexagonal", "DDD", "SOLID", "Clean Code", "TDD", "JUnit", "Mockito"] },
   { category: "Integração & Mensageria", icon: <Server className="w-6 h-6 text-amber-500" />, items: ["Camunda BPM / 8", "Zeebe", "BPMN", "Apache Kafka", "Apache Camel", "Digibee"] },
   { category: "Cloud & DevOps", icon: <Cloud className="w-6 h-6 text-red-400" />, items: ["AWS", "Microsoft Azure", "Docker", "CI/CD", "Prometheus", "Grafana", "Splunk"] },
-  { category: "Banco de Dados", icon: <Database className="w-6 h-6 text-yellow-500" />, items: ["PostgreSQL", "SQL Server", "JPA / Hibernate", "Panache"] },
+  { category: "Banco de Dados", icon: <Database className="w-6 h-6 text-yellow-500" />, items: ["PostgreSQL", "SQL Server", "Panache", "Modelagem Relacional"] },
 ];
 
 const EXPERIENCES = [
   {
     company: "Accenture Brasil",
-    role: "Analista Sênior de Engenharia de Software Customizado",
+    role: "Analista de Engenharia de Software Customizado — Pleno",
     period: "Ago/2021 — Jan/2026",
-    description: "Projetos estratégicos em Santander, C6 Bank, Itaú Unibanco, Banco BV e TIM, com construção de microsserviços, APIs REST, orquestração Camunda, integrações e soluções cloud-native.",
+    description: "Projetos estratégicos em Santander, C6 Bank, Itaú Unibanco, Banco BV e TIM, atuando em backend Java, integrações, orquestração Camunda e soluções cloud-native.",
     tags: ["Java", "Spring Boot", "Quarkus", "Camunda", "Kafka", "Azure", "AWS"]
   },
   {
@@ -80,6 +80,9 @@ const PROJECTS = [
     name: "Cantinho da Dona Beth",
     description: "Catálogo e pedidos para loja real com HTML/CSS/Tailwind/JavaScript, Firebase Hosting, testes unitários com 100% de cobertura, E2E Playwright e acessibilidade.",
     url: "https://github.com/marcosadiazfarias-hub/cantinho-dona-beth",
+    liveUrl: "https://cantinho-dona-beth.web.app",
+    evidenceUrl: "https://github.com/marcosadiazfarias-hub/cantinho-dona-beth#scripts-disponíveis",
+    image: "/cantinho-dona-beth-preview.png",
   },
   {
     name: "Xica Gastronomia",
@@ -89,52 +92,63 @@ const PROJECTS = [
 ];
 
 const CERTIFICATIONS = [
-  "Digibee Integration Developer Certification — Advanced Security, Event-Driven Architecture, Metrics and Monitoring e Operations",
-  "Formação Java Backend com Desenvolvimento de Aplicações Práticas — 100 horas (2023)",
+  "Digibee Integration Developer — Certificação Digibee, com módulos Advanced Security, Event-Driven Architecture, Metrics and Monitoring e Operations",
+  "Formação Java Backend — 100 horas (2023)",
   "Scrum Overview (2022)",
-  "Terraform — curso",
-  "Engenharia de Prompt e IA Generativa — cursos",
-  "Power BI — treinamento (2025)",
-  "Python — treinamento (2025)",
+  "Terraform — Curso, Academia Accenture",
+  "Engenharia de Prompt — Curso, Academia Accenture",
+  "IA Generativa — Curso, Academia Accenture",
+  "Power BI — Treinamento, Academia Analytics Brasil, 7h30 (2025)",
+  "Python — Do Básico ao Avançado — Treinamento, Academia Analytics Brasil, 4h (2025)",
   "Banking Industry Day (2025)",
+  "AI para Todos — Curso",
+  "Artificial Intelligence and Machine Learning — Curso",
 ];
 
 const ACADEMIC = [
   {
-    course: "Ciência de Dados e Machine Learning",
-    institution: "Faculdade Iguaçu",
-    type: "Pós-Graduação",
-    status: "Concluído"
-  },
-  {
     course: "Business Intelligence",
     institution: "Faculdade Iguaçu",
     type: "Executive MBA",
-    status: "Cursando"
+    status: "Cursando",
+    statusDetail: "Cursando desde set/2025"
   },
   {
     course: "Inteligência Artificial",
     institution: "Faculdade Iguaçu",
     type: "Pós-Graduação",
-    status: "Concluído"
+    workload: "760h",
+    status: "Concluído",
+    statusDetail: "Concluído em jun/2026"
+  },
+  {
+    course: "Ciência de Dados e Machine Learning",
+    institution: "Faculdade Iguaçu",
+    type: "Pós-Graduação",
+    workload: "800h",
+    status: "Concluído",
+    statusDetail: "Concluído em set/2026"
   },
   {
     course: "TI para Estratégias de Negócios",
-    institution: "UNIP - Universidade Paulista",
+    institution: "UNIP",
     type: "Pós-Graduação",
-    status: "Concluído"
+    status: "Concluído",
+    statusDetail: "Concluído em dez/2020"
   },
   {
     course: "Análise e Desenvolvimento de Sistemas",
-    institution: "UNIP - Universidade Paulista",
+    institution: "UNIP",
     type: "Tecnólogo",
-    status: "Concluído"
+    status: "Concluído",
+    statusDetail: "Concluído em 2016"
   },
   {
     course: "Informática para Internet",
-    institution: "IFSul",
+    institution: "IFSul, Campus Santana do Livramento",
     type: "Técnico",
-    status: "Concluído"
+    status: "Concluído",
+    statusDetail: "Concluído em 2015"
   }
 ];
 
@@ -145,7 +159,6 @@ const QUOTES_DATABASE = [
   { quote: "Código bom não é o que funciona, é o que pode ser mantido.", author: "Autor Desconhecido" },
   { quote: "Programar sem uma arquitetura em mente é como explorar uma caverna apenas com uma lanterna: você não sabe onde vai dar.", author: "Danny Thorpe" },
   { quote: "Medir o progresso da programação por linhas de código é como medir a construção de aviões por peso.", author: "Bill Gates" },
-  { quote: "Sempre codifique como se a pessoa que vai manter o seu código fosse um psicopata violento que sabe onde você mora.", author: "John Woods" },
   { quote: "A única maneira de ir rápido é ir bem.", author: "Robert C. Martin (Uncle Bob)" },
   { quote: "Existem apenas duas coisas difíceis na Ciência da Computação: invalidação de cache e dar nome às coisas.", author: "Phil Karlton" },
   { quote: "Primeiro resolva o problema. Depois escreva o código.", author: "John Johnson" },
@@ -175,7 +188,7 @@ const Header = () => {
 
           <nav className="hidden md:flex gap-6 text-slate-600 dark:text-stone-300 font-medium">
             <a href="#sobre" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Sobre Mim</a>
-            <a href="#skills" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Skills</a>
+            <a href="#skills" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Competências</a>
             <a href="#experiencia" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Trajetória</a>
             <a href="#projetos" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Projetos</a>
             <a href="#formacao" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Formação</a>
@@ -210,7 +223,7 @@ const Header = () => {
         <div id="mobile-navigation" className="md:hidden bg-slate-50 dark:bg-stone-900 border-b border-slate-200 dark:border-stone-800 transition-colors">
           <div className="px-4 pt-2 pb-4 space-y-1">
             <a href="#sobre" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Sobre Mim</a>
-            <a href="#skills" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Skills</a>
+            <a href="#skills" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Competências</a>
             <a href="#experiencia" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Trajetória</a>
             <a href="#projetos" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Projetos</a>
             <a href="#formacao" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Formação</a>
@@ -222,6 +235,27 @@ const Header = () => {
   );
 };
 
+const initializeScrollReveal = () => {
+  const elements = document.querySelectorAll('.reveal');
+
+  if (typeof window.IntersectionObserver === 'undefined') {
+    elements.forEach((element) => element.classList.add('is-visible'));
+    return undefined;
+  }
+
+  const observer = new window.IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+
+  elements.forEach((element) => observer.observe(element));
+  return () => observer.disconnect();
+};
+
 const Hero = () => {
   return (
     <section className="pt-24 pb-16 md:pt-32 md:pb-24 px-4 overflow-hidden relative">
@@ -229,14 +263,14 @@ const Hero = () => {
         <div className="flex-1 text-center md:text-left space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 text-sm font-semibold border border-orange-200 dark:border-orange-500/20 transition-colors">
             <Terminal size={16} />
-            <span>Transformando café em código... e resolvendo BOs!</span>
+            <span>Backend, integrações e soluções para ambientes críticos</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight transition-colors">
             Olá, sou o <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-500 to-sky-500 dark:from-orange-400 dark:via-amber-500 dark:to-sky-400">Marcos Farias</span>
           </h1>
           <p className="text-xl text-slate-600 dark:text-stone-300 max-w-2xl mx-auto md:mx-0 transition-colors">
-            Desenvolvedor Backend Java com experiência em projetos críticos dos setores financeiro e de telecomunicações.
-            Construo microsserviços, APIs e integrações com Java, Spring Boot, Quarkus, Camunda e Kafka — transformando requisitos complexos em soluções robustas e escaláveis.
+            Desenvolvedor de Software com atuação em backend Java, full stack, integrações e IA, em projetos dos setores financeiro e de telecomunicações.
+            Construo microsserviços, APIs e soluções com Java, Spring Boot, Quarkus, Camunda e Kafka, transformando requisitos complexos em sistemas robustos e escaláveis.
           </p>
 
           <div className="flex flex-wrap justify-center md:justify-start gap-3 pt-2 text-sm font-medium text-slate-600 dark:text-stone-300">
@@ -249,7 +283,7 @@ const Hero = () => {
           
           <div className="flex flex-wrap justify-center md:justify-start gap-4 pt-4">
             <a href="#contato" className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white dark:text-stone-950 font-bold rounded-lg transition-all transform hover:-translate-y-1 shadow-lg shadow-orange-500/25">
-              Bora Codar Juntos?
+              Vamos conversar
             </a>
             <a href="https://github.com/marcosadiazfarias-hub" target="_blank" rel="noreferrer" className="px-6 py-3 bg-white dark:bg-stone-800 hover:bg-slate-50 dark:hover:bg-stone-700 text-slate-900 dark:text-white font-medium rounded-lg transition-all flex items-center gap-2 border border-slate-200 dark:border-stone-700 shadow-sm">
               <GithubIcon size={20} />
@@ -344,25 +378,27 @@ const About = () => {
                 className="w-32 h-32 sm:w-40 sm:h-40 object-cover rounded-2xl grayscale float-left mr-6 mb-4 border-2 border-slate-200 dark:border-stone-700 shadow-lg"
               />
               <p className="mb-4">
-                Com sólida experiência nas trincheiras de projetos de altíssima criticidade, 
-                venho domando servidores e construindo microsserviços para gigantes dos setores financeiro e de telecomunicações, 
-                como Banco BV, Itaú Unibanco, Santander, C6 Bank e TIM.
+                Atuo no desenvolvimento de soluções para projetos de alta criticidade nos setores financeiro e de telecomunicações,
+                com experiência em iniciativas para Banco BV, Itaú Unibanco, Santander, C6 Bank e TIM.
               </p>
               <p className="mb-4">
-                Sou apaixonado pelo ecossistema Java moderno (11+, Spring Boot, Quarkus). Minha especialidade é pegar 
-                requisitos de negócio que parecem um quebra-cabeça de mil peças e transformá-los em arquiteturas robustas, 
-                utilizando Domain-Driven Design (DDD) e Arquitetura Hexagonal.
+                Minha atuação combina backend Java, full stack, integrações e IA com tecnologias como Spring Boot, Quarkus,
+                Camunda, Kafka e Angular. Transformo requisitos complexos em soluções sustentáveis, utilizando DDD,
+                Arquitetura Hexagonal e boas práticas de engenharia.
+              </p>
+              <p className="mb-4">
+                Baseado em São José-SC, disponível para trabalho remoto ou híbrido.
               </p>
             </div>
             
             <p className="font-medium text-orange-600 dark:text-orange-400 transition-colors">
-              Perfil focado, resiliente e sempre pronto para resolver o próximo grande bug em produção (de preferência antes do cliente notar!).
+              Perfil analítico, focado e resiliente em ambientes de missão crítica e alta disponibilidade.
             </p>
           </div>
           
           <div className="space-y-8">
             {currentQuotes.map((quote, idx) => (
-              <div key={idx} className="relative bg-white dark:bg-stone-900 p-8 rounded-2xl border border-slate-200 dark:border-stone-800 shadow-xl transition-colors">
+              <div key={idx} className="reveal relative bg-white dark:bg-stone-900 p-8 rounded-2xl border border-slate-200 dark:border-stone-800 shadow-xl transition-colors" style={{ transitionDelay: `${idx * 80}ms` }}>
                 <Quote className="absolute top-4 right-4 w-12 h-12 text-slate-200 dark:text-stone-800 opacity-50 transition-colors" />
                 <p className="text-lg italic text-slate-700 dark:text-stone-300 relative z-10 transition-colors">"{quote.text}"</p>
                 <div className="mt-4 text-orange-500 font-bold text-sm tracking-wider uppercase">
@@ -390,7 +426,7 @@ const Skills = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SKILLS.map((skillGroup, idx) => (
-            <div key={idx} className="bg-white dark:bg-stone-900/80 p-6 rounded-2xl border border-slate-200 dark:border-stone-800 hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors shadow-sm hover:shadow-md dark:shadow-none group">
+            <div key={idx} className="reveal bg-white dark:bg-stone-900/80 p-6 rounded-2xl border border-slate-200 dark:border-stone-800 hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors shadow-sm hover:shadow-md dark:shadow-none group" style={{ transitionDelay: `${(idx % 3) * 80}ms` }}>
               <div className="w-12 h-12 bg-slate-50 dark:bg-stone-950 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform border border-slate-100 dark:border-stone-800">
                 {skillGroup.icon}
               </div>
@@ -428,7 +464,7 @@ const Trajectory = () => {
               <div className={`md:flex items-center justify-between w-full ${idx % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
                 <div className="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-orange-500 border-4 border-slate-50 dark:border-stone-950 md:-translate-x-1/2 mt-1.5 md:mt-0 z-10 shadow-[0_0_10px_rgba(249,115,22,0.3)] dark:shadow-[0_0_10px_rgba(249,115,22,0.5)] transition-colors"></div>
                 
-                <div className="md:w-[45%] bg-white dark:bg-stone-900 p-6 rounded-2xl border border-slate-200 dark:border-stone-800 shadow-sm hover:shadow-lg hover:border-slate-300 dark:hover:border-stone-700 hover:shadow-orange-500/10 dark:hover:shadow-orange-500/5 transition-all">
+                <div className="reveal md:w-[45%] bg-white dark:bg-stone-900 p-6 rounded-2xl border border-slate-200 dark:border-stone-800 shadow-sm hover:shadow-lg hover:border-slate-300 dark:hover:border-stone-700 hover:shadow-orange-500/10 dark:hover:shadow-orange-500/5 transition-all" style={{ transitionDelay: `${(idx % 2) * 80}ms` }}>
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white transition-colors">{exp.role}</h3>
                   <h4 className="text-lg text-orange-600 dark:text-orange-400 mb-4 font-medium transition-colors">{exp.company}</h4>
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-stone-500 mb-3">{exp.period}</p>
@@ -462,12 +498,29 @@ const Projects = () => (
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {PROJECTS.map((project) => (
-          <article key={project.name} className="bg-white dark:bg-stone-900 p-6 rounded-2xl border border-slate-200 dark:border-stone-800 flex flex-col">
+          <article key={project.name} className="reveal bg-white dark:bg-stone-900 p-6 rounded-2xl border border-slate-200 dark:border-stone-800 flex flex-col" style={{ transitionDelay: `${(PROJECTS.indexOf(project) % 2) * 80}ms` }}>
+            {project.image && (
+              <a href={project.liveUrl} target="_blank" rel="noreferrer" className="block mb-5 overflow-hidden rounded-xl border border-slate-200 dark:border-stone-800">
+                <img src={project.image} alt={`Prévia do projeto ${project.name}`} className="w-full h-48 object-cover object-top hover:scale-[1.02] transition-transform" />
+              </a>
+            )}
             <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{project.name}</h3>
             <p className="text-slate-600 dark:text-stone-300 text-sm leading-relaxed mb-5 flex-grow">{project.description}</p>
-            <a href={project.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-orange-600 dark:text-orange-400 font-semibold hover:text-orange-700 dark:hover:text-orange-300">
-              Ver no GitHub <ChevronRight size={16} />
-            </a>
+            <div className="flex flex-wrap gap-4">
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-orange-600 dark:text-orange-400 font-semibold hover:text-orange-700 dark:hover:text-orange-300">
+                  Ver projeto no ar <ChevronRight size={16} />
+                </a>
+              )}
+              {project.evidenceUrl && (
+                <a href={project.evidenceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-slate-600 dark:text-stone-300 font-semibold hover:text-orange-600 dark:hover:text-orange-400">
+                  Evidência de 100% de cobertura <ChevronRight size={16} />
+                </a>
+              )}
+              <a href={project.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-slate-600 dark:text-stone-300 font-semibold hover:text-orange-600 dark:hover:text-orange-400">
+                Ver no GitHub <ChevronRight size={16} />
+              </a>
+            </div>
           </article>
         ))}
       </div>
@@ -491,7 +544,7 @@ const Academic = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {ACADEMIC.map((item, idx) => (
-            <div key={idx} className="bg-white dark:bg-stone-900 p-6 rounded-2xl border border-slate-200 dark:border-stone-800 shadow-sm hover:shadow-md hover:border-orange-500/30 dark:hover:border-orange-500/30 transition-all flex flex-col h-full">
+            <div key={idx} className="reveal bg-white dark:bg-stone-900 p-6 rounded-2xl border border-slate-200 dark:border-stone-800 shadow-sm hover:shadow-md hover:border-orange-500/30 dark:hover:border-orange-500/30 transition-all flex flex-col h-full" style={{ transitionDelay: `${(idx % 3) * 80}ms` }}>
               <div className="flex justify-between items-start mb-4">
                 <div className="p-3 bg-slate-50 dark:bg-stone-950 rounded-lg text-orange-600 dark:text-orange-400 border border-slate-100 dark:border-stone-800 transition-colors">
                   <BookOpen size={20} />
@@ -501,13 +554,16 @@ const Academic = () => {
                     ? 'bg-emerald-50 dark:bg-stone-950 border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400' 
                     : 'bg-orange-50 dark:bg-orange-500/10 border-orange-200 dark:border-orange-500/30 text-orange-600 dark:text-orange-400'
                 }`}>
-                  {item.status}
+                  {item.statusDetail}
                 </span>
               </div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 leading-tight flex-grow transition-colors">{item.course}</h3>
               <div className="mt-auto pt-4 border-t border-slate-100 dark:border-stone-800/50 transition-colors">
-                <p className="text-slate-600 dark:text-stone-400 text-sm font-medium transition-colors">{item.institution}</p>
                 <p className="text-slate-500 dark:text-stone-500 text-sm transition-colors">{item.type}</p>
+                <p className="text-slate-600 dark:text-stone-400 text-sm font-medium transition-colors">{item.institution}</p>
+                {item.workload && (
+                  <p className="text-slate-500 dark:text-stone-500 text-sm transition-colors">Carga horária: {item.workload}</p>
+                )}
               </div>
             </div>
           ))}
@@ -515,8 +571,8 @@ const Academic = () => {
         <div className="mt-16">
           <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">Certificações e Cursos</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {CERTIFICATIONS.map((certification) => (
-              <div key={certification} className="flex items-start gap-3 bg-white dark:bg-stone-900 p-4 rounded-xl border border-slate-200 dark:border-stone-800 text-sm text-slate-600 dark:text-stone-300">
+            {CERTIFICATIONS.map((certification, idx) => (
+              <div key={certification} className="reveal flex items-start gap-3 bg-white dark:bg-stone-900 p-4 rounded-xl border border-slate-200 dark:border-stone-800 text-sm text-slate-600 dark:text-stone-300" style={{ transitionDelay: `${(idx % 2) * 80}ms` }}>
                 <ChevronRight size={18} className="text-orange-500 shrink-0 mt-0.5" />
                 <span>{certification}</span>
               </div>
@@ -536,10 +592,11 @@ const Footer = () => {
           
           <div className="flex-1 space-y-8 text-center lg:text-left">
             <div>
-              <h2 className="text-3xl font-light text-white mb-2">Vamos conversar sobre negócios?</h2>
+              <h2 className="text-3xl font-light text-white mb-2">Vamos conversar sobre oportunidades?</h2>
               <p className="text-slate-300 dark:text-stone-400">
-                Estou aberto a novas oportunidades, conexões profissionais e desafios que exijam solidez e excelência em engenharia de software.
+                Estou aberto a oportunidades profissionais em posições presenciais, remotas ou híbridas e a desafios de engenharia de software.
               </p>
+              <p className="mt-3 text-sm text-slate-400 dark:text-stone-500">São José-SC</p>
             </div>
             
             <div className="space-y-4">
@@ -551,7 +608,7 @@ const Footer = () => {
               </a>
 
               <a
-                href="https://wa.me/5548988621897?text=Ol%C3%A1%2C%20Marcos!%20Gostaria%20de%20conversar%20sobre%20neg%C3%B3cios."
+                href="https://wa.me/5548988621897?text=Ol%C3%A1%2C%20Marcos!%20Gostaria%20de%20conversar%20sobre%20oportunidades%20profissionais."
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center justify-center lg:justify-start gap-4 text-slate-300 dark:text-stone-300 hover:text-white transition-colors group"
@@ -559,7 +616,7 @@ const Footer = () => {
                 <div className="w-10 h-10 rounded-full bg-slate-800 dark:bg-stone-900 flex items-center justify-center group-hover:bg-green-600 transition-colors border border-slate-700 dark:border-stone-800">
                   <MessageCircle size={18} />
                 </div>
-                <span className="text-lg">Fale comigo sobre negócios no WhatsApp</span>
+                <span className="text-lg">Fale comigo sobre oportunidades no WhatsApp</span>
               </a>
               
               <div className="flex items-center justify-center lg:justify-start gap-4 pt-4">
@@ -664,6 +721,8 @@ const CookieBanner = () => {
 };
 
 export default function App() {
+  useEffect(() => initializeScrollReveal(), []);
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-stone-950 font-sans selection:bg-orange-500/30 selection:text-orange-800 dark:selection:text-orange-200 scroll-smooth transition-colors duration-300 relative">
       <Header />

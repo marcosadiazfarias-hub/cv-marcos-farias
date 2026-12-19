@@ -28,23 +28,23 @@ describe('App portfolio', () => {
     );
     expect(screen.getByRole('link', { name: /m\.diazfarias@gmail\.com/i })).toHaveAttribute('href', 'mailto:m.diazfarias@gmail.com');
       expect(screen.queryByRole('link', {name: /\(48\) 98862-1897/i})).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Fale comigo sobre negócios no WhatsApp/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Fale comigo sobre oportunidades no WhatsApp/i })).toHaveAttribute(
       'href',
-      'https://wa.me/5548988621897?text=Ol%C3%A1%2C%20Marcos!%20Gostaria%20de%20conversar%20sobre%20neg%C3%B3cios.'
+      'https://wa.me/5548988621897?text=Ol%C3%A1%2C%20Marcos!%20Gostaria%20de%20conversar%20sobre%20oportunidades%20profissionais.'
     );
     expect(screen.getByRole('link', { name: /linkedin/i })).toHaveAttribute('href', 'https://www.linkedin.com/in/marcosdiazfarias/');
     expect(screen.getAllByRole('link', { name: /github/i })[1]).toHaveAttribute('href', 'https://github.com/marcosadiazfarias-hub');
   });
 
-  it('should open a WhatsApp conversation for business inquiries', async () => {
+  it('should open a WhatsApp conversation for professional opportunities', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const whatsappLink = screen.getByRole('link', { name: /Fale comigo sobre negócios no WhatsApp/i });
+    const whatsappLink = screen.getByRole('link', { name: /Fale comigo sobre oportunidades no WhatsApp/i });
     const whatsappUrl = new URL(whatsappLink.href);
 
     expect(whatsappUrl.origin + whatsappUrl.pathname).toBe('https://wa.me/5548988621897');
-    expect(whatsappUrl.searchParams.get('text')).toBe('Olá, Marcos! Gostaria de conversar sobre negócios.');
+    expect(whatsappUrl.searchParams.get('text')).toBe('Olá, Marcos! Gostaria de conversar sobre oportunidades profissionais.');
     expect(whatsappLink).toHaveAttribute('target', '_blank');
     expect(whatsappLink).toHaveAttribute('rel', 'noreferrer');
 
@@ -96,7 +96,7 @@ describe('App portfolio', () => {
     const user = userEvent.setup();
     const { container } = render(<App />);
 
-    const labels = ['Sobre Mim', 'Skills', 'Trajetória', 'Projetos', 'Formação', 'Contato'];
+    const labels = ['Sobre Mim', 'Competências', 'Trajetória', 'Projetos', 'Formação', 'Contato'];
 
     for (const label of labels) {
       await user.click(screen.getByRole('button', { name: /abrir menu/i }));
@@ -128,6 +128,16 @@ describe('App portfolio', () => {
 
     expect(randomSpy).toHaveBeenCalled();
     randomSpy.mockRestore();
+  });
+
+  it('should reveal cards when IntersectionObserver is unavailable', () => {
+    const originalObserver = window.IntersectionObserver;
+    delete window.IntersectionObserver;
+
+    const { container } = render(<App />);
+
+    expect(container.querySelectorAll('.reveal.is-visible').length).toBeGreaterThan(0);
+    window.IntersectionObserver = originalObserver;
   });
 
   it('should use the AM quotes period', () => {

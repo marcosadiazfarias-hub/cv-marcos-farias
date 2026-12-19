@@ -12,3 +12,20 @@ globalThis.localStorage = {
     return storage.size;
   },
 };
+
+class MockIntersectionObserver {
+  constructor(callback) {
+    this.callback = callback;
+  }
+
+  observe(element) {
+    this.callback([{ isIntersecting: false, target: element }], this);
+    this.callback([{ isIntersecting: true, target: element }], this);
+  }
+
+  unobserve() {}
+
+  disconnect() {}
+}
+
+globalThis.IntersectionObserver = MockIntersectionObserver;
