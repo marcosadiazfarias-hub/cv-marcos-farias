@@ -33,33 +33,70 @@ const LinkedinIcon = ({ size = 24, className = "" }) => (
 );
 
 const SKILLS = [
-  { category: "Backend & Core", icon: <Terminal className="w-6 h-6 text-orange-500" />, items: ["Java 11+", "Spring Boot", "Spring MVC", "Quarkus"] },
+  { category: "Backend & Core", icon: <Terminal className="w-6 h-6 text-orange-500" />, items: ["Java 11+", "Java 21 / 25", "Spring Boot", "Spring MVC", "Quarkus", "JPA / Hibernate"] },
   { category: "Frontend & Web", icon: <Layout className="w-6 h-6 text-cyan-400" />, items: ["React 19", "Tailwind CSS 4", "Vite", "JavaScript (ES6+) / TypeScript", "Vitest & Testing Library"] },
-  { category: "Arquitetura", icon: <Code2 className="w-6 h-6 text-sky-400" />, items: ["Microsserviços", "Arquitetura Hexagonal", "DDD", "Clean Code", "TDD"] },
-  { category: "Integração & Mensageria", icon: <Server className="w-6 h-6 text-amber-500" />, items: ["Apache Kafka", "Apache Camel", "Digibee", "Camunda BPM"] },
-  { category: "Cloud & DevOps", icon: <Cloud className="w-6 h-6 text-red-400" />, items: ["AWS", "Microsoft Azure", "Docker", "CI/CD", "Grafana", "Splunk"] },
+  { category: "Arquitetura", icon: <Code2 className="w-6 h-6 text-sky-400" />, items: ["Microsserviços", "Arquitetura Hexagonal", "DDD", "SOLID", "Clean Code", "TDD"] },
+  { category: "Integração & Mensageria", icon: <Server className="w-6 h-6 text-amber-500" />, items: ["Camunda BPM / 8", "Zeebe", "BPMN", "Apache Kafka", "Apache Camel", "Digibee"] },
+  { category: "Cloud & DevOps", icon: <Cloud className="w-6 h-6 text-red-400" />, items: ["AWS", "Microsoft Azure", "Docker", "CI/CD", "Prometheus", "Grafana", "Splunk"] },
   { category: "Banco de Dados", icon: <Database className="w-6 h-6 text-yellow-500" />, items: ["PostgreSQL", "SQL Server", "JPA / Hibernate", "Panache"] },
 ];
 
 const EXPERIENCES = [
   {
     company: "Accenture Brasil",
-    role: "Analista Sênior de Eng. de Software Customizado",
-    description: "Atuação em projetos de alta criticidade (Banco BV, TIM, C6 Bank, Santander, Itaú). Construção de microsserviços, APIs RESTful, integrações corporativas de alta volumetria e arquiteturas cloud-native.",
-    tags: ["Java", "Spring Boot", "Kafka", "Azure", "AWS"]
+    role: "Analista Sênior de Engenharia de Software Customizado",
+    period: "Ago/2021 — Jan/2026",
+    description: "Projetos estratégicos em Santander, C6 Bank, Itaú Unibanco, Banco BV e TIM, com construção de microsserviços, APIs REST, orquestração Camunda, integrações e soluções cloud-native.",
+    tags: ["Java", "Spring Boot", "Quarkus", "Camunda", "Kafka", "Azure", "AWS"]
   },
   {
     company: "K2 Partnering Solutions",
     role: "Desenvolvedor Java",
-    description: "Desenvolvimento de funcionalidades backend com foco em regras de negócio complexas e integração entre sistemas corporativos bancários.",
-    tags: ["Java", "Backend", "Integrações"]
+    period: "Mar/2021 — Ago/2021",
+    description: "Funcionalidades backend, regras de negócio, integrações com sistemas corporativos bancários, sustentação e atendimento a incidentes.",
+    tags: ["Java", "Backend", "Integrações", "Sustentação"]
   },
   {
     company: "Stefanini",
-    role: "Analista de Suporte de TI",
-    description: "Suporte especializado nível 2 e 3, resolução de incidentes críticos e ponte analítica entre infraestrutura e desenvolvimento.",
+    role: "Analista de Suporte de Sistemas",
+    period: "Nov/2018 — Mar/2021",
+    description: "Suporte N2/N3, diagnóstico e correção de falhas em parceria com equipes de desenvolvimento e infraestrutura.",
     tags: ["Troubleshooting", "Sistemas Corporativos"]
   }
+];
+
+const PROJECTS = [
+  {
+    name: "Camunda Bank Lab",
+    description: "Abertura de conta ponta a ponta com Java 25, Spring Boot, Camunda 8/Zeebe, BPMN, antifraude, mesa humana, auditoria, JPA, PostgreSQL, Angular 22 e Docker Compose.",
+    url: "https://github.com/marcosadiazfarias-hub/camunda-marcos-bank-lab",
+  },
+  {
+    name: "Sistema de Pedidos API",
+    description: "API de pedidos em Java 21 com Virtual Threads, Spring Boot 3.4, Kafka, JPA, PostgreSQL, MapStruct, Lombok, OpenAPI e Testcontainers.",
+    url: "https://github.com/marcosadiazfarias-hub/sistema-pedidos-api",
+  },
+  {
+    name: "Cantinho da Dona Beth",
+    description: "Catálogo e pedidos para loja real com HTML/CSS/Tailwind/JavaScript, Firebase Hosting, testes unitários com 100% de cobertura, E2E Playwright e acessibilidade.",
+    url: "https://github.com/marcosadiazfarias-hub/cantinho-dona-beth",
+  },
+  {
+    name: "Xica Gastronomia",
+    description: "Aplicação gastronômica em Angular 22 e TypeScript, com Firebase Auth/Firestore, painel administrativo, carrinho e checkout via WhatsApp.",
+    url: "https://github.com/marcosadiazfarias-hub/xica-gastronomia",
+  },
+];
+
+const CERTIFICATIONS = [
+  "Digibee Integration Developer Certification — Advanced Security, Event-Driven Architecture, Metrics and Monitoring e Operations",
+  "Formação Java Backend com Desenvolvimento de Aplicações Práticas — 100 horas (2023)",
+  "Scrum Overview (2022)",
+  "Terraform — curso",
+  "Engenharia de Prompt e IA Generativa — cursos",
+  "Power BI — treinamento (2025)",
+  "Python — treinamento (2025)",
+  "Banking Industry Day (2025)",
 ];
 
 const ACADEMIC = [
@@ -140,6 +177,7 @@ const Header = () => {
             <a href="#sobre" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Sobre Mim</a>
             <a href="#skills" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Skills</a>
             <a href="#experiencia" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Trajetória</a>
+            <a href="#projetos" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Projetos</a>
             <a href="#formacao" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Formação</a>
             <a href="#contato" className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">Contato</a>
           </nav>
@@ -174,6 +212,7 @@ const Header = () => {
             <a href="#sobre" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Sobre Mim</a>
             <a href="#skills" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Skills</a>
             <a href="#experiencia" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Trajetória</a>
+            <a href="#projetos" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Projetos</a>
             <a href="#formacao" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Formação</a>
             <a href="#contato" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-slate-600 dark:text-stone-300 hover:bg-slate-200 dark:hover:bg-stone-800 hover:text-orange-600 dark:hover:text-orange-400 rounded-md transition-colors">Contato</a>
           </div>
@@ -196,12 +235,12 @@ const Hero = () => {
             Olá, sou o <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-500 to-sky-500 dark:from-orange-400 dark:via-amber-500 dark:to-sky-400">Marcos Farias</span>
           </h1>
           <p className="text-xl text-slate-600 dark:text-stone-300 max-w-2xl mx-auto md:mx-0 transition-colors">
-            Desenvolvedor Backend Java & Solucionador de Problemas Complexos. 
-            Construo arquiteturas escaláveis para que você não tenha que se preocupar com os servidores caindo na sexta-feira.
+            Desenvolvedor Backend Java com experiência em projetos críticos dos setores financeiro e de telecomunicações.
+            Construo microsserviços, APIs e integrações com Java, Spring Boot, Quarkus, Camunda e Kafka — transformando requisitos complexos em soluções robustas e escaláveis.
           </p>
 
           <div className="flex flex-wrap justify-center md:justify-start gap-3 pt-2 text-sm font-medium text-slate-600 dark:text-stone-300">
-            {['Java 11+', 'Spring Boot', 'Cloud Native', 'Sistemas Financeiros'].map((tag) => (
+            {['Java 11+', 'Spring Boot & Quarkus', 'Camunda & Microsserviços', 'Kafka & Integrações'].map((tag) => (
               <span key={tag} className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-stone-700 bg-white/70 dark:bg-stone-900/60 backdrop-blur-sm shadow-sm">
                 {tag}
               </span>
@@ -216,7 +255,7 @@ const Hero = () => {
               <GithubIcon size={20} />
               Meu GitHub
             </a>
-            <a href="https://drive.google.com/file/d/1lvsVdEru8_o8HtmzMhnvfw5-8ZVH3Lbz/view?usp=sharing" target="_blank" rel="noreferrer" className="px-6 py-3 bg-white dark:bg-stone-800 hover:bg-slate-50 dark:hover:bg-stone-700 text-slate-900 dark:text-white font-medium rounded-lg transition-all flex items-center gap-2 border border-slate-200 dark:border-stone-700 shadow-sm">
+            <a href="/curriculo-marcos-farias-2026.pdf" target="_blank" rel="noreferrer" className="px-6 py-3 bg-white dark:bg-stone-800 hover:bg-slate-50 dark:hover:bg-stone-700 text-slate-900 dark:text-white font-medium rounded-lg transition-all flex items-center gap-2 border border-slate-200 dark:border-stone-700 shadow-sm">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
                 <path d="M14 2v6h6"/>
@@ -392,6 +431,7 @@ const Trajectory = () => {
                 <div className="md:w-[45%] bg-white dark:bg-stone-900 p-6 rounded-2xl border border-slate-200 dark:border-stone-800 shadow-sm hover:shadow-lg hover:border-slate-300 dark:hover:border-stone-700 hover:shadow-orange-500/10 dark:hover:shadow-orange-500/5 transition-all">
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white transition-colors">{exp.role}</h3>
                   <h4 className="text-lg text-orange-600 dark:text-orange-400 mb-4 font-medium transition-colors">{exp.company}</h4>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-stone-500 mb-3">{exp.period}</p>
                   <p className="text-slate-600 dark:text-stone-300 text-sm leading-relaxed mb-4 transition-colors">
                     {exp.description}
                   </p>
@@ -412,6 +452,28 @@ const Trajectory = () => {
     </section>
   );
 };
+
+const Projects = () => (
+  <section id="projetos" className="py-20">
+    <div className="max-w-6xl mx-auto px-4">
+      <div className="text-center mb-16">
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Projetos Pessoais</h2>
+        <p className="text-slate-600 dark:text-stone-400 max-w-2xl mx-auto">Laboratórios e aplicações usados para explorar arquitetura, orquestração, mensageria e experiência web.</p>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {PROJECTS.map((project) => (
+          <article key={project.name} className="bg-white dark:bg-stone-900 p-6 rounded-2xl border border-slate-200 dark:border-stone-800 flex flex-col">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{project.name}</h3>
+            <p className="text-slate-600 dark:text-stone-300 text-sm leading-relaxed mb-5 flex-grow">{project.description}</p>
+            <a href={project.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-orange-600 dark:text-orange-400 font-semibold hover:text-orange-700 dark:hover:text-orange-300">
+              Ver no GitHub <ChevronRight size={16} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 const Academic = () => {
   return (
@@ -449,6 +511,17 @@ const Academic = () => {
               </div>
             </div>
           ))}
+        </div>
+        <div className="mt-16">
+          <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">Certificações e Cursos</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {CERTIFICATIONS.map((certification) => (
+              <div key={certification} className="flex items-start gap-3 bg-white dark:bg-stone-900 p-4 rounded-xl border border-slate-200 dark:border-stone-800 text-sm text-slate-600 dark:text-stone-300">
+                <ChevronRight size={18} className="text-orange-500 shrink-0 mt-0.5" />
+                <span>{certification}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -599,6 +672,7 @@ export default function App() {
         <About />
         <Skills />
         <Trajectory />
+        <Projects />
         <Academic />
       </main>
       <Footer />

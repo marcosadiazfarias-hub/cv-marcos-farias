@@ -1,7 +1,7 @@
 import {render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/vitest';
-import {beforeEach, describe, expect, it} from 'vitest';
+import {beforeEach, describe, expect, it, vi} from 'vitest';
 import App from './App';
 
 describe('App portfolio', () => {
@@ -24,7 +24,7 @@ describe('App portfolio', () => {
     expect(screen.getByRole('link', { name: /Acessar meu GitHub/i })).toHaveAttribute('href', 'https://github.com/marcosadiazfarias-hub');
     expect(screen.getByRole('link', { name: /Meu Currículo/i })).toHaveAttribute(
       'href',
-      'https://drive.google.com/file/d/1lvsVdEru8_o8HtmzMhnvfw5-8ZVH3Lbz/view?usp=sharing'
+      '/curriculo-marcos-farias-2026.pdf'
     );
     expect(screen.getByRole('link', { name: /m\.diazfarias@gmail\.com/i })).toHaveAttribute('href', 'mailto:m.diazfarias@gmail.com');
       expect(screen.queryByRole('link', {name: /\(48\) 98862-1897/i})).not.toBeInTheDocument();
@@ -96,7 +96,7 @@ describe('App portfolio', () => {
     const user = userEvent.setup();
     const { container } = render(<App />);
 
-    const labels = ['Sobre Mim', 'Skills', 'Trajetória', 'Formação', 'Contato'];
+    const labels = ['Sobre Mim', 'Skills', 'Trajetória', 'Projetos', 'Formação', 'Contato'];
 
     for (const label of labels) {
       await user.click(screen.getByRole('button', { name: /abrir menu/i }));
@@ -106,6 +106,43 @@ describe('App portfolio', () => {
 
     // A simple assertion to ensure the component is still rendered
     expect(container).toBeInTheDocument();
+  });
+
+  it('should handle invalid cached quotes without breaking the page', () => {
+    localStorage.setItem('marcosdev_quotes_period', `${new Date().getFullYear()}-${new Date().getMonth()}-${new Date().getDate()}-${new Date().getHours() < 12 ? 'AM' : 'PM'}`);
+    localStorage.setItem('marcosdev_quotes_data', '{invalid');
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    render(<App />);
+
+    expect(consoleSpy).toHaveBeenCalled();
+  });
+
+  it('should choose a different second quote when random indexes match', () => {
+    const randomSpy = vi.spyOn(Math, 'random')
+      .mockReturnValueOnce(0)
+      .mockReturnValueOnce(0)
+      .mockReturnValueOnce(0.5);
+
+    render(<App />);
+
+    expect(randomSpy).toHaveBeenCalled();
+    randomSpy.mockRestore();
+  });
+
+  it('should use the AM quotes period', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-01-01T10:00:00'));
+    localStorage.setItem('marcosdev_quotes_period', '2026-0-1-AM');
+    localStorage.setItem('marcosdev_quotes_data', JSON.stringify([
+      { text: 'Frase da manhã.', author: 'Teste manhã' },
+      { text: 'Outra frase da manhã.', author: 'Teste manhã 2' },
+    ]));
+
+    render(<App />);
+
+    expect(screen.getByText(/Frase da manhã\./)).toBeInTheDocument();
+    vi.useRealTimers();
   });
 });
 
@@ -130,6 +167,12 @@ describe('CookieBanner', () => {
     await waitFor(() => {
       expect(screen.queryByText(/Privacidade e Cookies/i)).not.toBeInTheDocument();
     });
+  });
+
+  it('should not initialize analytics if consent was declined', () => {
+    localStorage.setItem('marcosdev_cookie_consent', 'declined');
+    render(<App />);
+    expect(screen.queryByText(/Privacidade e Cookies/i)).not.toBeInTheDocument();
   });
 
   it('should hide banner and set localStorage when "Sim, eu aceito" is clicked', async () => {

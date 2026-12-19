@@ -48,7 +48,7 @@ O Vite informa o endereço local no terminal; normalmente é <http://localhost:5
 | `npm run build` | Gera a versão de produção na pasta `dist/` |
 | `npm run preview` | Serve localmente a versão já compilada em `dist/` |
 
-Os testes têm limites mínimos configurados em `vitest.config.js`: 90% para statements, branches e lines, e 100% para functions. O comando de testes gera relatórios em `coverage/`.
+Os testes têm limites mínimos configurados em `vitest.config.js`: 100% para statements, branches, functions e lines. O comando de testes gera relatórios em `coverage/`.
 
 Antes de publicar, execute:
 
@@ -113,7 +113,7 @@ Os arquivos usados pelo site ficam em `public/`, incluindo:
 - `imagem_rodape.jpg`: foto profissional no rodapé.
 - `favicon.svg`: ícone da página.
 
-Referencie arquivos dessa pasta por caminho iniciado em `/`, por exemplo `/favicon.svg`. O currículo é aberto pelo link compartilhado do Google Drive configurado no botão do Hero; confirme que o arquivo permanece acessível para quem tem o link.
+Referencie arquivos dessa pasta por caminho iniciado em `/`, por exemplo `/favicon.svg`. O currículo publicado fica em `public/curriculo-marcos-farias-2026.pdf` e é aberto pelo botão do Hero.
 
 ### Privacidade e métricas
 
